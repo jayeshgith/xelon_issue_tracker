@@ -20,7 +20,7 @@ const roleTone = {
 const ProfilePage = () => {
   const { user, updateUser, logout } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ firstName: '', lastName: '', phone: '', avatar: null });
+  const [form, setForm] = useState({ firstName: '', lastName: '', phone: '' });
   const [passwords, setPasswords] = useState({ currentPassword: '', password: '', confirmPassword: '' });
   const [saving, setSaving] = useState(false);
   const [savingPassword, setSavingPassword] = useState(false);
@@ -30,18 +30,8 @@ const ProfilePage = () => {
   const [passwordError, setPasswordError] = useState('');
 
   useEffect(() => {
-    if (user) setForm({ firstName: user.firstName || '', lastName: user.lastName || '', phone: user.phone || '', avatar: user.avatar || null });
+    if (user) setForm({ firstName: user.firstName || '', lastName: user.lastName || '', phone: user.phone || '' });
   }, [user]);
-
-  const handleAvatar = (event) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) { setError('Please select an image file'); return; }
-    if (file.size > 5 * 1024 * 1024) { setError('Image must be 5MB or smaller'); return; }
-    const reader = new FileReader();
-    reader.onload = () => setForm((c) => ({ ...c, avatar: reader.result }));
-    reader.readAsDataURL(file);
-  };
 
   const saveProfile = async (event) => {
     event.preventDefault();
@@ -85,20 +75,13 @@ const ProfilePage = () => {
       <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
         <form className="panel p-5 sm:p-6" onSubmit={saveProfile}>
           <div className="flex items-center gap-4">
-            <div className="relative">
-              <Avatar user={{ ...user, ...form }} size="lg" />
-              <label className="absolute -bottom-1 -right-1 grid h-8 w-8 cursor-pointer place-items-center rounded-full bg-brand-600 text-white shadow hover:bg-brand-700">
-                <Camera size={14} />
-                <input type="file" accept="image/*" className="hidden" onChange={handleAvatar} />
-              </label>
-            </div>
+            <Avatar user={{ ...user, ...form }} size="lg" />
             <div>
               <p className="text-lg font-semibold text-slate-950">{fullName({ ...user, ...form })}</p>
               <div className="mt-1 flex flex-wrap items-center gap-2">
                 <Badge className={roleTone[user?.role] || roleTone.user} dot>{ROLE_LABELS[user?.role] || 'User'}</Badge>
                 <span className="text-xs text-slate-500">Member since {formatDate(user?.createdAt)}</span>
               </div>
-              {form.avatar ? <button type="button" className="mt-2 text-xs font-medium text-rose-600 hover:text-rose-700" onClick={() => setForm((c) => ({ ...c, avatar: null }))}>Remove photo</button> : <p className="mt-2 text-xs text-slate-400">Upload a photo up to 5MB, or use the automatic avatar.</p>}
             </div>
           </div>
 
