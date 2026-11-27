@@ -10,7 +10,7 @@ import {
   normalizeEmail
 } from '../utils/validators.js';
 
-const publicUserFields = 'firstName lastName email phone role isActive avatar createdAt updatedAt';
+const publicUserFields = 'firstName lastName email phone role isActive createdAt updatedAt';
 
 const validateRegistration = ({ firstName, lastName, email, phone, password, confirmPassword }) => {
   if (!firstName?.trim()) {
@@ -160,17 +160,6 @@ export const resetPassword = async ({ token, password, confirmPassword }) => {
   await user.save();
 };
 
-const validateAvatar = (avatar) => {
-  if (avatar === null || avatar === '') return null;
-  if (typeof avatar !== 'string' || !avatar.startsWith('data:image/')) {
-    throw new ApiError(400, 'Avatar must be a valid image');
-  }
-  const base64 = avatar.split(',')[1] || '';
-  const size = Buffer.byteLength(base64, 'base64');
-  if (size > 5 * 1024 * 1024) throw new ApiError(400, 'Avatar must be 5MB or smaller');
-  return avatar;
-};
-
 export const updateProfile = async (userId, payload) => {
   const user = await User.findById(userId);
   if (!user) throw new ApiError(404, 'User not found');
@@ -186,7 +175,6 @@ export const updateProfile = async (userId, payload) => {
     if (!isValidIndianPhone(payload.phone)) throw new ApiError(400, 'Phone number must use +91XXXXXXXXXX format');
     user.phone = payload.phone.trim();
   }
-  if (payload.avatar !== undefined) user.avatar = validateAvatar(payload.avatar);
   await user.save();
   return User.findById(userId).select(publicUserFields);
 };
