@@ -68,6 +68,11 @@ export const AuthProvider = ({ children }) => {
     refreshProfile();
   }, [refreshProfile]);
 
+  const updateUser = useCallback((nextUser) => {
+    localStorage.setItem('xelonUser', JSON.stringify(nextUser));
+    setUser(nextUser);
+  }, []);
+
   const value = useMemo(
     () => ({
       user,
@@ -76,9 +81,10 @@ export const AuthProvider = ({ children }) => {
       login,
       register,
       logout,
-      refreshProfile
+      refreshProfile,
+      updateUser
     }),
-    [loading, login, logout, refreshProfile, register, user]
+    [loading, login, logout, refreshProfile, register, updateUser, user]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

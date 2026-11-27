@@ -9,6 +9,7 @@ import ForgotPasswordPage from '../pages/auth/ForgotPasswordPage.jsx';
 import LoginPage from '../pages/auth/LoginPage.jsx';
 import RegisterPage from '../pages/auth/RegisterPage.jsx';
 import ResetPasswordPage from '../pages/auth/ResetPasswordPage.jsx';
+import ProfilePage from '../pages/profile/ProfilePage.jsx';
 import DeveloperDashboard from '../pages/developer/DeveloperDashboard.jsx';
 import CreateIssuePage from '../pages/user/CreateIssuePage.jsx';
 import EditIssuePage from '../pages/user/EditIssuePage.jsx';
@@ -30,6 +31,7 @@ const AppRoutes = () => (
     <Route element={<ProtectedRoute />}>
       <Route element={<AppLayout />}>
         <Route path="/dashboard" element={<DashboardRedirect />} />
+        <Route path="/profile" element={<ProfilePage />} />
         <Route path="/issues" element={<IssuesPage />} />
         <Route path="/issues/:id" element={<IssueDetailPage />} />
         <Route path="/issues/:id/edit" element={<EditIssuePage />} />

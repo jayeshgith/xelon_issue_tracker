@@ -29,3 +29,18 @@ export const getDeveloperCredential = async (id) => {
   const { data } = await api.get(`/users/developers/${id}/credential`);
   return data.data;
 };
+
+export const updateUserStatus = async (id, isActive) => {
+  const { data } = await api.patch(`/users/${id}/status`, { isActive });
+  return data.data.user;
+};
+
+export const getReactivationRequests = async () => {
+  const { data } = await api.get('/users/reactivation-requests');
+  return data.data.requests;
+};
+
+export const resolveReactivationRequest = async (id, activateUser = true) => {
+  const { data } = await api.patch(`/users/reactivation-requests/${id}/resolve`, { activateUser });
+  return data.data.request;
+};

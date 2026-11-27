@@ -24,3 +24,18 @@ export const resetPassword = async (payload) => {
   const { data } = await api.post('/auth/reset-password', payload);
   return data;
 };
+
+export const requestReactivation = async (payload) => {
+  const { data } = await api.post('/auth/reactivation-request', payload);
+  return data;
+};
+
+export const updateProfile = async (payload) => {
+  const { data } = await api.put('/auth/profile', payload);
+  return data.data.user;
+};
+
+export const changePassword = async (payload) => {
+  const { data } = await api.put('/auth/change-password', payload);
+  return data;
+};

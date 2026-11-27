@@ -3,11 +3,13 @@ import {
   LayoutDashboard,
   ListChecks,
   PlusCircle,
+  UserCircle2,
   UserCog,
   Users,
   X
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import Avatar from '../common/Avatar.jsx';
 import BrandMark from '../common/BrandMark.jsx';
 import Button from '../common/Button.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
@@ -45,7 +47,7 @@ const getLinks = (role) => {
 
 const SidebarContent = ({ onClose }) => {
   const { user } = useAuth();
-  const links = getLinks(user?.role);
+  const links = [...getLinks(user?.role), { label: 'Profile', to: '/profile', icon: UserCircle2 }];
 
   return (
     <div className="flex h-full flex-col">
@@ -88,15 +90,13 @@ const SidebarContent = ({ onClose }) => {
       </nav>
 
       <div className="border-t border-slate-200/80 p-4">
-        <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-xs font-bold uppercase text-white" aria-hidden="true">
-            {(user?.firstName || '?')[0]}
-          </span>
+        <NavLink to="/profile" onClick={onClose} className="flex items-center gap-3 rounded-xl bg-slate-50 p-3 transition hover:bg-slate-100">
+          <Avatar user={user} size="sm" />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-slate-900">{fullName(user)}</p>
             <p className="truncate text-xs text-slate-500">{user?.email}</p>
           </div>
-        </div>
+        </NavLink>
       </div>
     </div>
   );
