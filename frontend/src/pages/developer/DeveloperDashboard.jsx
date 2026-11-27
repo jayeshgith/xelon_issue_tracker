@@ -1,11 +1,5 @@
 import DashboardView from '../../components/dashboard/DashboardView.jsx';
 
-const DeveloperDashboard = () => (
-  <DashboardView
-    role="developer"
-    title="Developer Dashboard"
-    subtitle="Review assigned work and move issues through the workflow."
-  />
-);
+const DeveloperDashboard = () => <DashboardView role="developer" title="Dashboard" />;
 
 export default DeveloperDashboard;

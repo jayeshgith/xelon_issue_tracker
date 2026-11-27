@@ -1,4 +1,4 @@
-import { Camera, KeyRound, LogOut, Save, UserCircle2 } from 'lucide-react';
+import { KeyRound, LogOut, Save, UserCircle2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Alert from '../../components/common/Alert.jsx';

@@ -3,6 +3,12 @@ import * as authService from '../services/authService.js';
 
 const AuthContext = createContext(null);
 
+const safeUserForStorage = (user) => {
+  if (!user) return null;
+  const { avatar, ...rest } = user;
+  return rest;
+};
+
 const readStoredUser = () => {
   try {
     return JSON.parse(localStorage.getItem('xelonUser'));
@@ -17,7 +23,7 @@ export const AuthProvider = ({ children }) => {
 
   const persistSession = useCallback((session) => {
     localStorage.setItem('xelonToken', session.token);
-    localStorage.setItem('xelonUser', JSON.stringify(session.user));
+    localStorage.setItem('xelonUser', JSON.stringify(safeUserForStorage(session.user)));
     setUser(session.user);
   }, []);
 
@@ -55,7 +61,7 @@ export const AuthProvider = ({ children }) => {
 
     try {
       const profile = await authService.getMe();
-      localStorage.setItem('xelonUser', JSON.stringify(profile));
+      localStorage.setItem('xelonUser', JSON.stringify(safeUserForStorage(profile)));
       setUser(profile);
     } catch (_error) {
       logout();
@@ -69,7 +75,7 @@ export const AuthProvider = ({ children }) => {
   }, [refreshProfile]);
 
   const updateUser = useCallback((nextUser) => {
-    localStorage.setItem('xelonUser', JSON.stringify(nextUser));
+    localStorage.setItem('xelonUser', JSON.stringify(safeUserForStorage(nextUser)));
     setUser(nextUser);
   }, []);
 

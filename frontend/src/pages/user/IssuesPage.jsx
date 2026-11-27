@@ -36,11 +36,6 @@ const IssuesPage = () => {
   const isAdmin = user?.role === 'admin';
 
   const title = isAdmin ? 'All Issues' : user?.role === 'developer' ? 'Assigned Issues' : 'My Issues';
-  const subtitle = isAdmin
-    ? 'Review, filter, assign, and manage every issue.'
-    : user?.role === 'developer'
-      ? 'Issues assigned to you by an admin.'
-      : 'Issues created from your user account.';
 
   const loadReferenceData = async () => {
     const [categoryItems, developerItems] = await Promise.all([
@@ -105,7 +100,6 @@ const IssuesPage = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-950">{title}</h1>
-          <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
         </div>
         {user?.role === 'user' ? (
           <Link

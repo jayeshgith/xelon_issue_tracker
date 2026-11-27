@@ -108,7 +108,7 @@ const DashboardView = ({ role, title, subtitle }) => {
             Overview
           </p>
           <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-slate-950">{title}</h1>
-          <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
+          {subtitle ? <p className="mt-1 text-sm text-slate-500">{subtitle}</p> : null}
         </div>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

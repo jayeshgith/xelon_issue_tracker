@@ -3,8 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 
 const roleDashboard = {
-  admin: { label: "Admin Dashboard", path: "/admin/dashboard" },
-  developer: { label: "Developer Dashboard", path: "/developer/dashboard" },
+  admin: { label: "Dashboard", path: "/admin/dashboard" },
+  developer: { label: "Dashboard", path: "/developer/dashboard" },
   user: { label: "Dashboard", path: "/user/dashboard" },
 };
 

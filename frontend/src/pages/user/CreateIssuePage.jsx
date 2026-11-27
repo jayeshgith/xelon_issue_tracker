@@ -54,7 +54,7 @@ const CreateIssuePage = () => {
         </span>
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-950">Create Issue</h1>
-          <p className="mt-0.5 text-sm text-slate-500">Report a technical problem for admin review.</p>
+
         </div>
       </div>
       {loading ? <LoadingState label="Loading form..." /> : null}
