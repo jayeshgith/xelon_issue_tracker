@@ -13,6 +13,7 @@ import userRoutes from './routes/userRoutes.js';
 import { errorHandler } from './middleware/errorMiddleware.js';
 import { notFound } from './middleware/notFoundMiddleware.js';
 
+
 dotenv.config();
 
 const app = express();
@@ -36,7 +37,7 @@ app.use(
     credentials: true
   })
 );
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '8mb' }));
 
 if (process.env.NODE_ENV !== 'production') {
   app.use(morgan('dev'));

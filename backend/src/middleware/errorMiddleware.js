@@ -29,8 +29,14 @@ export const errorHandler = (err, _req, res, _next) => {
     console.error(err);
   }
 
-  res.status(statusCode).json({
+  const payload = {
     success: false,
     message
-  });
+  };
+
+  if (error.code) {
+    payload.code = error.code;
+  }
+
+  res.status(statusCode).json(payload);
 };

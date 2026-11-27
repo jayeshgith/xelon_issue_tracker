@@ -1,4 +1,5 @@
 import User from '../models/User.js';
+import ReactivationRequest from '../models/ReactivationRequest.js';
 import ApiError from '../utils/ApiError.js';
 import { decryptDeveloperPassword, encryptDeveloperPassword } from '../utils/developerCredential.js';
 import { isStrongPassword, isValidEmail, isValidIndianPhone, normalizeEmail } from '../utils/validators.js';
@@ -67,4 +68,57 @@ export const getDeveloperCredential = async (developerId) => {
   if (!developer) throw new ApiError(404, 'Developer not found');
   if (!developer.developerPasswordEncrypted) throw new ApiError(404, 'Credential is unavailable for this developer');
   return { developer: developer.toJSON(), password: decryptDeveloperPassword(developer.developerPasswordEncrypted) };
+};
+
+export const setUserActive = async (userId, isActive, adminId) => {
+  if (String(userId) === String(adminId)) throw new ApiError(400, 'You cannot change your own account status');
+  const user = await User.findOneAndUpdate(
+    { _id: userId, role: 'user' },
+    { isActive: Boolean(isActive) },
+    { new: true }
+  ).select(safeFields);
+  if (!user) throw new ApiError(404, 'User not found');
+  if (isActive) {
+    await ReactivationRequest.updateMany({ user: user._id, status: 'PENDING' }, { status: 'RESOLVED', resolvedBy: adminId, resolvedAt: new Date() });
+  }
+  return user;
+};
+
+export const createReactivationRequest = async ({ email, message }) => {
+  if (!isValidEmail(email)) throw new ApiError(400, 'Valid email is required');
+  if (!message?.trim()) throw new ApiError(400, 'Message is required');
+  const normalizedEmail = normalizeEmail(email);
+  const user = await User.findOne({ email: normalizedEmail });
+  if (!user || user.role !== 'user') {
+    return { accepted: true };
+  }
+  if (user.isActive) throw new ApiError(400, 'This account is already active');
+  const pending = await ReactivationRequest.findOne({ user: user._id, status: 'PENDING' });
+  if (pending) {
+    pending.message = message.trim();
+    await pending.save();
+    return { accepted: true };
+  }
+  await ReactivationRequest.create({ user: user._id, email: normalizedEmail, message: message.trim() });
+  return { accepted: true };
+};
+
+export const listReactivationRequests = async () =>
+  ReactivationRequest.find({ status: 'PENDING' })
+    .populate('user', 'firstName lastName email phone role isActive')
+    .sort({ createdAt: -1 });
+
+export const resolveReactivationRequest = async (requestId, adminId, activateUser = true) => {
+  const request = await ReactivationRequest.findById(requestId).populate('user');
+  if (!request) throw new ApiError(404, 'Request not found');
+  if (request.status === 'RESOLVED') return request;
+  if (activateUser && request.user && request.user.role === 'user') {
+    request.user.isActive = true;
+    await request.user.save();
+  }
+  request.status = 'RESOLVED';
+  request.resolvedBy = adminId;
+  request.resolvedAt = new Date();
+  await request.save();
+  return request;
 };
